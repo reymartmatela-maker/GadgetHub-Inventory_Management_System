@@ -26,7 +26,7 @@ if ($method === 'DELETE') {
             echo json_encode(['error'=>"Cannot delete: product has $cnt stock movement record(s). Archive it instead."]);
             exit;
         }
-
+        //check
         $stmt = $db->prepare("DELETE FROM products WHERE product_id = ?");
         $stmt->bind_param('i', $id);
         $stmt->execute();
